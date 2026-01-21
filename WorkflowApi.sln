@@ -1,12 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36616.10
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution", "Solution", "{34C6CCEB-0018-478A-B7FC-D30B3571DA87}"
 	ProjectSection(SolutionItems) = preProject
-		README.md = README.md
-		global.json = global.json
+		.gitignore = .gitignore
 		Directory.Build.props = Directory.Build.props
 		Directory.Packages.props = Directory.Packages.props
-		.gitignore = .gitignore
+		global.json = global.json
+		README.md = README.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkflowApi", "WorkflowApi\WorkflowApi.csproj", "{6401E124-9F66-4ADB-9E2E-BF397FFD79FA}"
@@ -38,6 +41,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkflowApi.Client.Data.Tes
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkflowApi.Client.Rpc.Test", "WorkflowApi.Client.Rpc.Test\WorkflowApi.Client.Rpc.Test.csproj", "{D87E90F6-3777-4C2B-9707-41D5DA0CEB3A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkflowApi.Mvc", "WorkflowApi.Mvc\WorkflowApi.Mvc.csproj", "{2CA17ABB-B6A5-A127-FE73-C169855F757D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Workflow.Api.Domain", "Workflow.Api.Domain\Workflow.Api.Domain.csproj", "{12087437-B911-4315-AB39-EDA674D10FC4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -64,9 +71,23 @@ Global
 		{D87E90F6-3777-4C2B-9707-41D5DA0CEB3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D87E90F6-3777-4C2B-9707-41D5DA0CEB3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D87E90F6-3777-4C2B-9707-41D5DA0CEB3A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2CA17ABB-B6A5-A127-FE73-C169855F757D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2CA17ABB-B6A5-A127-FE73-C169855F757D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2CA17ABB-B6A5-A127-FE73-C169855F757D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2CA17ABB-B6A5-A127-FE73-C169855F757D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{12087437-B911-4315-AB39-EDA674D10FC4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12087437-B911-4315-AB39-EDA674D10FC4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12087437-B911-4315-AB39-EDA674D10FC4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12087437-B911-4315-AB39-EDA674D10FC4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{A6AD724B-4C7C-4457-B559-5A8F6B9074CC} = {B1DA4B7C-2A52-4F4A-8463-E35CC42D87AB}
 		{9E7601AB-B6F0-454F-830D-F673A4E9F46B} = {B1DA4B7C-2A52-4F4A-8463-E35CC42D87AB}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {989AA0E4-76DA-4ECC-8BA6-22316C306985}
 	EndGlobalSection
 EndGlobal

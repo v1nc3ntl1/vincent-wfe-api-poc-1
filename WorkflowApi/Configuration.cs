@@ -26,8 +26,8 @@ public record Configuration
     /// </summary>
     public WorkflowTenantCreationOptions WorkflowTenantCreationOptions { get; set; } = new()
     {
-        PersistenceProviderId = PersistenceProviderId.Sqlite,
-        ConnectionString = DefaultConnectionStrings.Sqlite
+        PersistenceProviderId = PersistenceProviderId.Mssql,
+        ConnectionString = DefaultConnectionStrings.Mssql
     };
     
     /// <summary>

@@ -22,6 +22,8 @@
     </PropertyGroup>
     <!-- Dependencies -->
     <ItemGroup>
+      <PackageReference Include="AutoMapper" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
       <PackageReference Include="OptimaJet.Workflow.Api.Mongo" />
       <PackageReference Include="OptimaJet.Workflow.Api.Mssql" />
       <PackageReference Include="OptimaJet.Workflow.Api.Mysql" />
@@ -35,9 +37,14 @@
       <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" />
       <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
       <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+      <PackageReference Include="System.Runtime" />
+      <PackageReference Include="WorkflowEngine.NETCore-FilesPlugin" />
     </ItemGroup>
     <!-- Includes -->
     <ItemGroup>
       <Content Include=".swagger\*" />
+    </ItemGroup>
+    <ItemGroup>
+      <ProjectReference Include="..\Workflow.Api.Domain\Workflow.Api.Domain.csproj" />
     </ItemGroup>
 </Project>

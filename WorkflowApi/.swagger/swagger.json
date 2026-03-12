@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.1",
+  "openapi": "3.0.4",
   "info": {
     "title": "Workflow Engine API",
     "description": "A Workflow Engine Web API",

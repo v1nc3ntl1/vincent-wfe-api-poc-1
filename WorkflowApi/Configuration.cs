@@ -107,7 +107,10 @@ public record Logging
 /// </summary>
 public static class DefaultConnectionStrings
 {
-
-    public const string Mssql = "";
-
+    public const string Mongo = "mongodb://localhost:47017/workflow-engine";
+    public const string Mssql = "Data Source=.\\SQL2022;Initial Catalog=workflowenginedb2;Integrated Security=False;User ID=sa;Password=12345;Encrypt=False;TrustServerCertificate=True";
+    public const string Mysql = "Host=localhost;Port=43306;Database=workflow_engine;User ID=root;Password=P@ssw0rd;";
+    public const string Oracle = "Data Source=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=localhost)(PORT=41523))(CONNECT_DATA=(SERVICE_NAME=FREEPDB1)));User Id=WORKFLOW_ENGINE;Password=password;";
+    public const string Postgres = "Host=localhost;Port=45432;Database=workflow_engine;User Id=postgres;Password=P@ssw0rd;";
+    public const string Sqlite = "Data Source=workflow_engine.db";
 }

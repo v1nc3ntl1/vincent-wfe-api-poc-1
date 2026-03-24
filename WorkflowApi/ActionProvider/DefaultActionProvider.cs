@@ -101,7 +101,7 @@ namespace WorkflowApi.ActionProvider
 
                     var document = processInstance.GetParameter<DocumentModel1>("DocumentModel");
                     // Define the REST API URL
-                    string url = $"https://localhost:7041/ParamSet/name?name={stringParameter}?authorId={document?.AuthorId}";
+                    string url = $"https://localhost:7041/ParamSet/name?name={stringParameter}?authorId={document?.ContributorId}";
 
                     // Define the payload (if needed)
                     var payload = new
@@ -185,8 +185,8 @@ namespace WorkflowApi.ActionProvider
             public required string Name { get; set; }
             public int? Number { get; set; }
             public required string Comment { get; set; }
-            public Guid AuthorId { get; set; }
-            public Guid? ManagerId { get; set; }
+            public Guid ContributorId { get; set; }
+            public Guid? ApprovalId { get; set; }
             public decimal Sum { get; set; }
             public required string State { get; set; }
             public required string StateName { get; set; }

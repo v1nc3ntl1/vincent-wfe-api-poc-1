@@ -10,8 +10,6 @@ namespace Workflow.Api.Domain
     {
         public Guid Id { get; set; }
         public string Name { get; set; }
-        public Guid StructDivisionId { get; set; }
-        public StructDivision StructDivision { get; set; }
         public bool IsHead { get; set; }
 
         public List<EmployeeRole> EmployeeRoles { get; set; }

@@ -23,7 +23,6 @@ namespace WorkflowApi.Data.Mapper
                 cfg.CreateMap<Document, Workflow.Api.Domain.Document>();
 
                 // Nested/reference maps required by the above types
-                cfg.CreateMap<StructDivision, Workflow.Api.Domain.StructDivision>();
                 cfg.CreateMap<Role, Workflow.Api.Domain.Role>();
                 cfg.CreateMap<EmployeeRole, Workflow.Api.Domain.EmployeeRole>();
             }, loggerFactory);

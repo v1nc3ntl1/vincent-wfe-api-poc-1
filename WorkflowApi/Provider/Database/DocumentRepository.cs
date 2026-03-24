@@ -50,7 +50,7 @@ namespace WorkflowApi.Provider.Database
             var query = _sampleContext.Documents.OrderByDescending(c => c.Number);
             count = query.Count();
             return query.Include(x => x.Author)
-                        .Include(x => x.Manager)
+                        .Include(x => x.Approval)
                         .Skip(actual)
                         .Take(pageSize)
                         .ToList()
@@ -61,7 +61,7 @@ namespace WorkflowApi.Provider.Database
         {
             var query = _sampleContext.Documents.Where(x => ids.Contains(x.Id));
             return query.Include(x => x.Author)
-                .Include(x => x.Manager)
+                .Include(x => x.Approval)
                 .ToList()
                 .Select(d => Mappings.Mapper.Map<Document>(d)).ToList();
         }
@@ -73,7 +73,7 @@ namespace WorkflowApi.Provider.Database
                 return new List<string> { };
 
             return
-                _sampleContext.VHeads.Where(h => h.Id == document.AuthorId)
+                _sampleContext.VHeads.Where(h => h.Id == document.ContributorId)
                     .Select(h => h.HeadId)
                     .ToList()
                     .Select(c => c.ToString());
@@ -95,32 +95,28 @@ namespace WorkflowApi.Provider.Database
                 target = new WorkflowApi.Data.Mssql.Document
                 {
                     Id = Guid.NewGuid(),
-                    AuthorId = doc.AuthorId,
-                    StateName = doc.StateName,
-                    Like = doc.Like
+                    ContributorId = doc.ContributorId,
+                    StateName = doc.StateName
                 };
                 _sampleContext.Documents.Add(target);
             }
 
             target.Name = doc.Name;
-            target.ManagerId = doc.ManagerId;
-            target.Comment = doc.Comment;
-            target.Sum = doc.Sum;
+            target.ApprovalId = doc.ApprovalId;
 
             _sampleContext.SaveChanges();
 
             doc.Id = target.Id;
-            doc.Number = target.Number;
 
             return doc;
         }
 
-        public bool IsAuthorsBoss(Guid documentId, Guid identityId)
+        public bool IsApprovalRole(Guid documentId, Guid identityId)
         {
             var document = _sampleContext.Documents.Find(documentId);
             if (document == null)
                 return false;
-            return _sampleContext.VHeads.Count(h => h.Id == document.AuthorId && h.HeadId == identityId) > 0;
+            return _sampleContext.VHeads.Count(h => h.Id == document.ContributorId && h.HeadId == identityId) > 0;
         }
 
         public Document? Get(Guid id, bool loadChildEntities = true)
@@ -149,7 +145,7 @@ namespace WorkflowApi.Provider.Database
             {
                 document = _sampleContext.Documents
                                          .Include(x => x.Author)
-                                         .Include(x => x.Manager).FirstOrDefault(x => x.Id == id);
+                                         .Include(x => x.Approval).FirstOrDefault(x => x.Id == id);
             }
 
             return document;

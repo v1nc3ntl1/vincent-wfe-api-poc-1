@@ -12,9 +12,8 @@ namespace WorkflowApi.Data.Mssql
             State = "VacationRequestCreated";
             StateName = "Vacation request created";
             Name = string.Empty;
-            Comment = string.Empty;
             Author = null!;
-            Manager = null!;
+            Approval = null!;
         }
 
         public Guid Id { get; set; }
@@ -26,15 +25,9 @@ namespace WorkflowApi.Data.Mssql
         [StringLength(256)]
         public string Name { get; set; }
 
-        public string Comment { get; set; }
+        public Guid ContributorId { get; set; }
 
-        public Guid AuthorId { get; set; }
-
-        public Guid? ManagerId { get; set; }
-
-        public decimal Sum { get; set; }
-
-        public bool Like { get; set; }
+        public Guid? ApprovalId { get; set; }
 
         [Required]
         [StringLength(1024)]
@@ -45,6 +38,6 @@ namespace WorkflowApi.Data.Mssql
 
         public virtual Employee Author { get; set; }
 
-        public virtual Employee Manager { get; set; }
+        public virtual Employee Approval { get; set; }
     }
 }

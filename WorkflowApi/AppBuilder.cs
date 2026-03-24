@@ -83,6 +83,7 @@ public class AppBuilder
         Builder.Services.AddAuthentication(ConfigureAuthentication).AddJwtBearer(ConfigureJwtBearer);
         Builder.Services.AddAuthorization(ConfigureAuthorization);
         Builder.Services.AddEndpointsApiExplorer();
+        Builder.Services.AddHttpClient();
         Builder.Services.AddSwaggerGen(ConfigureSwagger);
         Builder.Services.AddDbContext<DataContext>(ConfigureDbContext);
 
@@ -107,9 +108,11 @@ public class AppBuilder
             Builder.Services.AddWorkflowApiCore(ConfigureCore);
             Builder.Services.AddWorkflowApiSecurity(ConfigureSecurity);
             Builder.Services.AddWorkflowRuntime(ConfigureWorkflowEngine);
+            Console.WriteLine("Workflow Engine API is running in single-tenant mode.");
         }
         else
         {
+            Console.WriteLine("Workflow Engine API is running in multi-tenant mode.");
             // Workflow Engine API multi-tenant setup.
             Builder.Services.AddWorkflowApiCore(options =>
             {
@@ -131,7 +134,7 @@ public class AppBuilder
                    PersistenceProviderId = PersistenceProviderId.Mssql,
                    ConnectionString = "Data Source=.\\SQL2022;Initial Catalog=workflowenginedb1;Integrated Security=False;User ID=sa;Password=12345;Encrypt=False;TrustServerCertificate=True",
                },
-               new WorkflowTenantCreationOptions
+               new WorkflowTenantCreationOptions    
                {
                    TenantIds = ["Tenant2"],
                    PersistenceProviderId = PersistenceProviderId.Mssql,
@@ -248,6 +251,7 @@ public class AppBuilder
 
         options.OperationFilter<SecurityOperationFilter>();
         options.OperationFilter<OperationIdOperationFilter>();
+        options.OperationFilter<DesignerOperationFilter>();
     }
 
     private static void ConfigureCore(WorkflowApiCoreOptions options)
@@ -313,6 +317,7 @@ public class AppBuilder
 
     private void ConfigureDbContext(DbContextOptionsBuilder options)
     {
+        Console.WriteLine("Configuring DbContext with SQL Server. Connection String: {0}", Configuration.ConnectionStrings["Default"]);
         options.UseSqlServer(Configuration.ConnectionStrings["Default"]);
     }
 
@@ -349,8 +354,9 @@ public class AppBuilder
         {
             return Enumerable.Empty<string>();
         }
-
-        return await Task.FromResult(employeeRepository.GetInRole(roleName));
+        var a = await Task.FromResult(employeeRepository.GetInRole(roleName));
+        Console.WriteLine($"Users in role '{roleName}': {string.Join(", ", a)}");
+        return await Task.FromResult(Enumerable.Empty<string>());
     }
 
     public static async Task<bool> CheckPredefinedActorAsync(ProcessInstance processInstance, WorkflowRuntime runtime, string parameter, string identityId)
@@ -366,7 +372,7 @@ public class AppBuilder
             {
                 if (parameter == "Author")
                 {
-                    if (doc != null && id == doc.AuthorId)
+                    if (doc != null && id == doc.ContributorId)
                         return true;
                     else
                         return false;
@@ -374,7 +380,7 @@ public class AppBuilder
 
                 if (parameter == "Manager")
                 {
-                    if (doc != null && id == doc.ManagerId)
+                    if (doc != null && id == doc.ApprovalId)
                         return true;
                     else
                         return false;
@@ -393,10 +399,10 @@ public class AppBuilder
             return await Task.FromResult(new List<string>());
 
         if (parameter == "Author")
-            return await Task.FromResult(new List<string>() { doc.AuthorId.ToString() });
+            return await Task.FromResult(new List<string>() { doc.ContributorId.ToString() });
 
         if (parameter == "Manager")
-            return doc.ManagerId.HasValue ? new List<string>() { doc.ManagerId.Value.ToString() } : new List<string>();
+            return doc.ApprovalId.HasValue ? new List<string>() { doc.ApprovalId.Value.ToString() } : new List<string>();
 
         return await Task.FromResult(new List<string>());
     }

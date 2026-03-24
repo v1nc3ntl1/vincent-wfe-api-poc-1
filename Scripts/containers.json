@@ -1,0 +1,10 @@
+[
+  {
+    "name": "wfe-mssql-a",
+    "provider": "mssql",
+    "user": "SA",
+    "password": "P@ssw0rd",
+    "port": 14330,
+    "databases": ["tenant1a", "tenant2a", "tenant3a"]
+  }
+]

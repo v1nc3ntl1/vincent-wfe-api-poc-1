@@ -1,0 +1,1728 @@
+{
+	"Actors": [
+		{
+			"OriginalName": null,
+			"OriginalSchemeCode": null,
+			"WasInlined": false,
+			"Rule": "Predefined",
+			"Value": "Manager",
+			"IsPredefined": true,
+			"Name": "Manager",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"OriginalName": null,
+			"OriginalSchemeCode": null,
+			"WasInlined": false,
+			"Rule": "Predefined",
+			"Value": "Author",
+			"IsPredefined": true,
+			"Name": "Author",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		}
+	],
+	"Parameters": [
+		{
+			"Type": "Guid",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "ProcessId",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "PreviousState",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "CurrentState",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "PreviousStateForDirect",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "PreviousStateForReverse",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "PreviousActivity",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "PreviousActivityForDirect",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "PreviousActivityForReverse",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "CurrentCommand",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "IdentityId",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "ImpersonatedIdentityId",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "ExecutedActivityState",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "OptimaJet.Workflow.Core.Model.ActivityDefinition",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "ExecutedActivity",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "OptimaJet.Workflow.Core.Model.TransitionDefinition",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "ExecutedTransition",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "CurrentActivity",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "Guid",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "SchemeId",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "System.Collections.Generic.IEnumerable%3CString%3E",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "IdentityIds",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "SchemeCode",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "Boolean",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "IsPreExecution",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "ExecutedTimer",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "System.Collections.Generic.IEnumerable%3CString%3E",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "IdentityIdsForCurrentActivity",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "Guid",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "ParentProcessId",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "Guid",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "RootProcessId",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "StartTransitionalProcessActivity",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "TenantId",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "SubprocessName",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "DateTime",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "CreationDate",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "DateTime%3F",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "LastTransitionDate",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "Boolean",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "ProcessActivityChangedSent",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "OptimaJet.Workflow.Core.Model.ProcessInstance",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "PreviousProcessInstance",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"Type": "String",
+			"Purpose": "System",
+			"InitialValue": null,
+			"Name": "CalendarName",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		}
+	],
+	"Commands": [
+		{
+			"InputParameters": [],
+			"Comment": null,
+			"Name": "go",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		}
+	],
+	"Timers": [],
+	"Comments": [],
+	"Activities": [
+		{
+			"OriginalName": null,
+			"OriginalSchemeCode": null,
+			"LastTimeInlineName": null,
+			"FirstTimeInlineName": null,
+			"WasInlined": false,
+			"ActivityType": "Ordinary",
+			"SchemeCode": null,
+			"State": "StartState",
+			"IsInitial": true,
+			"IsFinal": false,
+			"IsForSetState": true,
+			"IsAutoSchemeUpdate": false,
+			"DisablePersistState": false,
+			"DisablePersistTransitionHistory": false,
+			"DisablePersistParameters": false,
+			"UserComment": null,
+			"HaveImplementation": false,
+			"HavePreExecutionImplementation": false,
+			"Implementation": [],
+			"PreExecutionImplementation": [],
+			"Annotations": [],
+			"ExecutionTimeout": null,
+			"IdleTimeout": null,
+			"ExceptionsHandlers": [],
+			"IsState": true,
+			"NestingLevel": null,
+			"Name": "StartActivity",
+			"DesignerSettings": {
+				"X": "300",
+				"Y": "100",
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		},
+		{
+			"OriginalName": null,
+			"OriginalSchemeCode": null,
+			"LastTimeInlineName": null,
+			"FirstTimeInlineName": null,
+			"WasInlined": false,
+			"ActivityType": "Ordinary",
+			"SchemeCode": null,
+			"State": "FinalState",
+			"IsInitial": false,
+			"IsFinal": true,
+			"IsForSetState": true,
+			"IsAutoSchemeUpdate": false,
+			"DisablePersistState": false,
+			"DisablePersistTransitionHistory": false,
+			"DisablePersistParameters": false,
+			"UserComment": null,
+			"HaveImplementation": false,
+			"HavePreExecutionImplementation": false,
+			"Implementation": [],
+			"PreExecutionImplementation": [],
+			"Annotations": [],
+			"ExecutionTimeout": null,
+			"IdleTimeout": null,
+			"ExceptionsHandlers": [],
+			"IsState": true,
+			"NestingLevel": null,
+			"Name": "FinalActivity",
+			"DesignerSettings": {
+				"X": "600",
+				"Y": "100",
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		}
+	],
+	"Transitions": [
+		{
+			"InlinedFinalActivityName": null,
+			"OriginalName": null,
+			"OriginalSchemeCode": null,
+			"LastTimeInlineName": null,
+			"FirstTimeInlineName": null,
+			"UserComment": null,
+			"WasInlined": false,
+			"From": {
+				"OriginalName": null,
+				"OriginalSchemeCode": null,
+				"LastTimeInlineName": null,
+				"FirstTimeInlineName": null,
+				"WasInlined": false,
+				"ActivityType": "Ordinary",
+				"SchemeCode": null,
+				"State": "StartState",
+				"IsInitial": true,
+				"IsFinal": false,
+				"IsForSetState": true,
+				"IsAutoSchemeUpdate": false,
+				"DisablePersistState": false,
+				"DisablePersistTransitionHistory": false,
+				"DisablePersistParameters": false,
+				"UserComment": null,
+				"HaveImplementation": false,
+				"HavePreExecutionImplementation": false,
+				"Implementation": [],
+				"PreExecutionImplementation": [],
+				"Annotations": [],
+				"ExecutionTimeout": null,
+				"IdleTimeout": null,
+				"ExceptionsHandlers": [],
+				"IsState": true,
+				"NestingLevel": null,
+				"Name": "StartActivity",
+				"DesignerSettings": {
+					"X": "300",
+					"Y": "100",
+					"Bending": null,
+					"Scale": null,
+					"Color": null,
+					"AutoTextContrast": true,
+					"Group": null,
+					"Hidden": false,
+					"OverwriteActivityTo": null,
+					"InlineElementSettings": null
+				}
+			},
+			"To": {
+				"OriginalName": null,
+				"OriginalSchemeCode": null,
+				"LastTimeInlineName": null,
+				"FirstTimeInlineName": null,
+				"WasInlined": false,
+				"ActivityType": "Ordinary",
+				"SchemeCode": null,
+				"State": "FinalState",
+				"IsInitial": false,
+				"IsFinal": true,
+				"IsForSetState": true,
+				"IsAutoSchemeUpdate": false,
+				"DisablePersistState": false,
+				"DisablePersistTransitionHistory": false,
+				"DisablePersistParameters": false,
+				"UserComment": null,
+				"HaveImplementation": false,
+				"HavePreExecutionImplementation": false,
+				"Implementation": [],
+				"PreExecutionImplementation": [],
+				"Annotations": [],
+				"ExecutionTimeout": null,
+				"IdleTimeout": null,
+				"ExceptionsHandlers": [],
+				"IsState": true,
+				"NestingLevel": null,
+				"Name": "FinalActivity",
+				"DesignerSettings": {
+					"X": "600",
+					"Y": "100",
+					"Bending": null,
+					"Scale": null,
+					"Color": null,
+					"AutoTextContrast": true,
+					"Group": null,
+					"Hidden": false,
+					"OverwriteActivityTo": null,
+					"InlineElementSettings": null
+				}
+			},
+			"Classifier": "Direct",
+			"Trigger": {
+				"Type": "Command",
+				"NameRef": "go",
+				"Command": {
+					"InputParameters": [],
+					"Comment": null,
+					"Name": "go",
+					"DesignerSettings": {
+						"X": null,
+						"Y": null,
+						"Bending": null,
+						"Scale": null,
+						"Color": null,
+						"AutoTextContrast": true,
+						"Group": null,
+						"Hidden": false,
+						"OverwriteActivityTo": null,
+						"InlineElementSettings": null
+					}
+				},
+				"Timer": null
+			},
+			"Conditions": [
+				{
+					"Type": "Always",
+					"Action": null,
+					"Expression": null,
+					"ResultOnPreExecution": null,
+					"ConditionInversion": false
+				}
+			],
+			"Restrictions": [],
+			"AllowConcatenationType": "And",
+			"RestrictConcatenationType": "And",
+			"ConditionsConcatenationType": "And",
+			"Annotations": [],
+			"IsFork": false,
+			"MergeViaSetState": false,
+			"DisableParentStateControl": false,
+			"SubprocessStartupType": "SameThread",
+			"SubprocessInOutDefinition": "Auto",
+			"SubprocessName": null,
+			"SubprocessId": null,
+			"SubprocessStartupParameterCopyStrategy": "CopyAll",
+			"SubprocessFinalizeParameterMergeStrategy": "OverwriteAllNulls",
+			"SubprocessSpecifiedParameters": null,
+			"SubprocessSpecifiedParametersList": [],
+			"IsAlwaysTransition": true,
+			"IsOtherwiseTransition": false,
+			"IsConditionTransition": false,
+			"ForkType": "NotFork",
+			"Name": "InitialTransition",
+			"DesignerSettings": {
+				"X": null,
+				"Y": null,
+				"Bending": null,
+				"Scale": null,
+				"Color": null,
+				"AutoTextContrast": true,
+				"Group": null,
+				"Hidden": false,
+				"OverwriteActivityTo": null,
+				"InlineElementSettings": null
+			}
+		}
+	],
+	"Localization": [],
+	"Localizer": {},
+	"CodeActions": [],
+	"CodeActionsCommonUsings": null,
+	"AdditionalParams": {
+		"Rules": [
+			"Approver",
+			"CheckRole",
+			"ApprovalRoleCheck"
+		],
+		"RulesExcluded": [
+			"Predefined"
+		],
+		"TimerTypes": [
+			"Interval",
+			"Time",
+			"Date",
+			"DateAndTime",
+			"Expression"
+		],
+		"Conditions": [
+			"CheckAllSubprocessesCompleted",
+			"CheckHTTPRequest",
+			"IsApprovedByUsers",
+			"IsProcessFinish",
+			"IsApproveComplete",
+			"CheckParameter",
+			"CheckApproversExist",
+			"IsApprovedByRoles",
+			"LoopIsBroken",
+			"LoopIsCompleted",
+			"LoopIsCompletedOrBroken",
+			"LoopIsDefault",
+			"LoopIsNotDefault",
+			"LoopIsNotCompletedAndBroken"
+		],
+		"ConditionsExcluded": [],
+		"Actions": [
+			"MyAction",
+			"MyAsyncAction",
+			"ParamSetAction",
+			"ExecuteCommand",
+			"SetState",
+			"SetParameter",
+			"SendEmail",
+			"CreateProcess",
+			"HTTPRequest",
+			"FillApproversUsers",
+			"RemoveParameter",
+			"DeleteSubprocesses",
+			"ClearApprovers",
+			"FillApproversRoles",
+			"SetActivity",
+			"StartLoopForeach",
+			"StartLoopForeachFromParameter",
+			"StartLoopFor",
+			"SetLoopState",
+			"FileWrite",
+			"FileRead",
+			"FileDelete",
+			"FileMove",
+			"FileCopy",
+			"FileRename",
+			"FilesListRead",
+			"FilesListDelete",
+			"FilesListMove",
+			"FilesListCopy",
+			"FilesListRename",
+			"DirectoryCreate",
+			"DirectoryCopy",
+			"DirectoryMove",
+			"DirectoryRename",
+			"DirectoryDelete",
+			"DirectoryGetFiles",
+			"DirectoryGetDirectories",
+			"DirectoryCompress",
+			"FilesCompress",
+			"FileUncompress",
+			"DirectoryDownload",
+			"DirectoryUpload",
+			"FileDownload",
+			"FileUpload",
+			"GetApprovalHistory",
+			"GetInbox",
+			"GetOutbox"
+		],
+		"ActionsExcluded": [
+			"FillApprovalHistory"
+		],
+		"Usings": [
+			"System.Collections.Generic",
+			"System",
+			"System.Threading.Tasks",
+			"System.Collections",
+			"System.Threading",
+			"System.Linq",
+			"OptimaJet.Workflow.Core.Runtime",
+			"OptimaJet.Workflow.Core.Model",
+			"Microsoft.CSharp",
+			"OptimaJet.Workflow",
+			"System.Dynamic",
+			"Microsoft.CSharp.RuntimeBinder"
+		],
+		"Types": [
+			"String",
+			"Char",
+			"Byte",
+			"Int16",
+			"Int32",
+			"Int64",
+			"Single",
+			"Double",
+			"Decimal",
+			"DateTime",
+			"Boolean",
+			"Guid"
+		],
+		"CustomConditions": [
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Mode",
+						"Name": "Mode",
+						"Type": "Dropdown",
+						"IsRequired": true,
+						"DropdownValues": [
+							{
+								"Name": "AllSubprocesses",
+								"Value": "AllSubprocesses"
+							},
+							{
+								"Name": "AllSubprocessesAndParent",
+								"Value": "AllSubprocessesAndParent"
+							}
+						],
+						"DefaultValue": "AllSubprocesses",
+						"Comment": null,
+						"CustomName": null
+					}
+				],
+				"Type": "CheckAllSubprocessesCompleted",
+				"Title": "CheckAllSubprocessesCompleted",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Url",
+						"Name": "Url",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": null,
+						"CustomName": null
+					},
+					{
+						"Title": "Username",
+						"Name": "Username",
+						"Type": "Text",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": null,
+						"CustomName": null
+					},
+					{
+						"Title": "Password",
+						"Name": "Password",
+						"Type": "Text",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": null,
+						"CustomName": null
+					},
+					{
+						"Title": "Post",
+						"Name": "Post",
+						"Type": "Checkbox",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": false,
+						"Comment": null,
+						"CustomName": null
+					},
+					{
+						"Title": "Store response",
+						"Name": "StoreResponse",
+						"Type": "Checkbox",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": false,
+						"Comment": null,
+						"CustomName": null
+					},
+					{
+						"Title": "Parameter name",
+						"Name": "ParameterName",
+						"Type": "Text",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": "HTTPRequest_Result",
+						"Comment": "Parameter name for store",
+						"CustomName": null
+					},
+					{
+						"Title": "Parameter purpose",
+						"Name": "ParameterPurpose",
+						"Type": "Dropdown",
+						"IsRequired": true,
+						"DropdownValues": [
+							{
+								"Name": "Temporary",
+								"Value": "Temporary"
+							},
+							{
+								"Name": "Persistence",
+								"Value": "Persistence"
+							}
+						],
+						"DefaultValue": "Temporary",
+						"Comment": "ParameterPurpose for store",
+						"CustomName": null
+					},
+					{
+						"Title": "Result field name",
+						"Name": "ResultFieldName",
+						"Type": "Text",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": "Selector for json. If not set - value will be compare with all result",
+						"CustomName": null
+					},
+					{
+						"Title": "Compare type",
+						"Name": "CompareType",
+						"Type": "Dropdown",
+						"IsRequired": true,
+						"DropdownValues": [
+							{
+								"Name": "Equal",
+								"Value": "Equal"
+							},
+							{
+								"Name": "NotEqual",
+								"Value": "NotEqual"
+							},
+							{
+								"Name": "Contains",
+								"Value": "Contains"
+							},
+							{
+								"Name": "StartWith",
+								"Value": "StartWith"
+							},
+							{
+								"Name": "EndWith",
+								"Value": "EndWith"
+							},
+							{
+								"Name": "NotContains",
+								"Value": "NotContains"
+							},
+							{
+								"Name": "StartAndEndWith",
+								"Value": "StartAndEndWith"
+							},
+							{
+								"Name": "NotStartWith",
+								"Value": "NotStartWith"
+							},
+							{
+								"Name": "NotEndWith",
+								"Value": "NotEndWith"
+							},
+							{
+								"Name": "NotStartAndEndWith",
+								"Value": "NotStartAndEndWith"
+							},
+							{
+								"Name": "Greater",
+								"Value": "Greater"
+							},
+							{
+								"Name": "Less",
+								"Value": "Less"
+							},
+							{
+								"Name": "GreaterOrEqual",
+								"Value": "GreaterOrEqual"
+							},
+							{
+								"Name": "LessOrEqual",
+								"Value": "LessOrEqual"
+							},
+							{
+								"Name": "In",
+								"Value": "In"
+							},
+							{
+								"Name": "NotIn",
+								"Value": "NotIn"
+							}
+						],
+						"DefaultValue": "Equal",
+						"Comment": "Compare format: request result - operator - value from form",
+						"CustomName": null
+					},
+					{
+						"Title": "Result field value",
+						"Name": "ResultFieldValue",
+						"Type": "TextArea",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": true,
+						"Comment": "For In/NotIn type compare set values with separator. Example: value1, value2, value3",
+						"CustomName": null
+					},
+					{
+						"Title": "Separator",
+						"Name": "Separator",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": ",",
+						"Comment": "Only for In/NotIn type compare",
+						"CustomName": null
+					},
+					{
+						"Title": "Add process Id and scheme in parameters",
+						"Name": "AddProcessInstanceParameters",
+						"Type": "Checkbox",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": true,
+						"Comment": "Only for post request",
+						"CustomName": null
+					},
+					{
+						"Title": "Content type",
+						"Name": "ContentType",
+						"Type": "Dropdown",
+						"IsRequired": true,
+						"DropdownValues": [
+							{
+								"Name": "application/x-www-form-urlencoded",
+								"Value": "Urlencoded"
+							},
+							{
+								"Name": "application/json",
+								"Value": "Json"
+							}
+						],
+						"DefaultValue": "Json",
+						"Comment": "Only for post request",
+						"CustomName": null
+					},
+					{
+						"Title": "Headers",
+						"Name": "Headers",
+						"Type": "TextArea",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": "Example: header1 = value1; header2 = value2;",
+						"CustomName": null
+					},
+					{
+						"Title": "Parameters",
+						"Name": "Parameters",
+						"Type": "TextArea",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": "Only for post request",
+						"CustomName": null
+					}
+				],
+				"Type": "CheckHTTPRequest",
+				"Title": "CheckHTTPRequest",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Users",
+						"Name": "Users",
+						"Type": "TextArea",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": "Example: User1, User2",
+						"CustomName": null
+					},
+					{
+						"Title": "Separator",
+						"Name": "Separator",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": ",",
+						"Comment": null,
+						"CustomName": null
+					}
+				],
+				"Type": "IsApprovedByUsers",
+				"Title": "IsApprovedByUsers",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Process id",
+						"Name": "ProcessId",
+						"Type": "Text",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": "If not set will be use id for current process",
+						"CustomName": null
+					}
+				],
+				"Type": "IsProcessFinish",
+				"Title": "IsProcessFinish",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [],
+				"Type": "IsApproveComplete",
+				"Title": "IsApproveComplete",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Parameter name",
+						"Name": "ParameterName",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": null,
+						"CustomName": null
+					},
+					{
+						"Title": "Compare type",
+						"Name": "CompareType",
+						"Type": "Dropdown",
+						"IsRequired": true,
+						"DropdownValues": [
+							{
+								"Name": "Equal",
+								"Value": "Equal"
+							},
+							{
+								"Name": "NotEqual",
+								"Value": "NotEqual"
+							},
+							{
+								"Name": "Contains",
+								"Value": "Contains"
+							},
+							{
+								"Name": "StartWith",
+								"Value": "StartWith"
+							},
+							{
+								"Name": "EndWith",
+								"Value": "EndWith"
+							},
+							{
+								"Name": "NotContains",
+								"Value": "NotContains"
+							},
+							{
+								"Name": "StartAndEndWith",
+								"Value": "StartAndEndWith"
+							},
+							{
+								"Name": "NotStartWith",
+								"Value": "NotStartWith"
+							},
+							{
+								"Name": "NotEndWith",
+								"Value": "NotEndWith"
+							},
+							{
+								"Name": "NotStartAndEndWith",
+								"Value": "NotStartAndEndWith"
+							},
+							{
+								"Name": "Greater",
+								"Value": "Greater"
+							},
+							{
+								"Name": "Less",
+								"Value": "Less"
+							},
+							{
+								"Name": "GreaterOrEqual",
+								"Value": "GreaterOrEqual"
+							},
+							{
+								"Name": "LessOrEqual",
+								"Value": "LessOrEqual"
+							},
+							{
+								"Name": "In",
+								"Value": "In"
+							},
+							{
+								"Name": "NotIn",
+								"Value": "NotIn"
+							}
+						],
+						"DefaultValue": "Equal",
+						"Comment": "Compare format: parameter - operator - value from form",
+						"CustomName": null
+					},
+					{
+						"Title": "Value",
+						"Name": "Value",
+						"Type": "TextArea",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": "For In/NotIn type compare set values with separator. Example: value1, value2, value3",
+						"CustomName": null
+					},
+					{
+						"Title": "Separator",
+						"Name": "Separator",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": ",",
+						"Comment": "Only for In/NotIn type compare",
+						"CustomName": null
+					},
+					{
+						"Title": "For root process",
+						"Name": "ForRootProcess",
+						"Type": "Checkbox",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": false,
+						"Comment": null,
+						"CustomName": null
+					}
+				],
+				"Type": "CheckParameter",
+				"Title": "CheckParameter",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Transition classifier",
+						"Name": "TransitionClassifier",
+						"Type": "Dropdown",
+						"IsRequired": true,
+						"DropdownValues": [
+							{
+								"Name": "All",
+								"Value": "Direct, NotSpecified, Reverse"
+							},
+							{
+								"Name": "Direct and NotSpecified",
+								"Value": "Direct, NotSpecified"
+							},
+							{
+								"Name": "Direct",
+								"Value": "Direct"
+							},
+							{
+								"Name": "NotSpecified",
+								"Value": "NotSpecified"
+							},
+							{
+								"Name": "Reverse",
+								"Value": "Reverse"
+							}
+						],
+						"DefaultValue": "Direct, NotSpecified",
+						"Comment": null,
+						"CustomName": null
+					},
+					{
+						"Title": "Beginning with root",
+						"Name": "BeginningWithRoot",
+						"Type": "Checkbox",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": false,
+						"Comment": null,
+						"CustomName": null
+					},
+					{
+						"Title": "Activity name",
+						"Name": "ActivityName",
+						"Type": "Text",
+						"IsRequired": false,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": null,
+						"CustomName": null
+					}
+				],
+				"Type": "CheckApproversExist",
+				"Title": "CheckApproversExist",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Roles",
+						"Name": "Roles",
+						"Type": "TextArea",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": "Example: Role1, Role2",
+						"CustomName": null
+					},
+					{
+						"Title": "Separator",
+						"Name": "Separator",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": ",",
+						"Comment": null,
+						"CustomName": null
+					}
+				],
+				"Type": "IsApprovedByRoles",
+				"Title": "IsApprovedByRoles",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Loop name",
+						"Name": "LoopName",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": null,
+						"CustomName": null
+					}
+				],
+				"Type": "LoopIsBroken",
+				"Title": "LoopIsBroken",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Loop name",
+						"Name": "LoopName",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": null,
+						"CustomName": null
+					}
+				],
+				"Type": "LoopIsCompleted",
+				"Title": "LoopIsCompleted",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Loop name",
+						"Name": "LoopName",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": null,
+						"CustomName": null
+					}
+				],
+				"Type": "LoopIsCompletedOrBroken",
+				"Title": "LoopIsCompletedOrBroken",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Loop name",
+						"Name": "LoopName",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": null,
+						"CustomName": null
+					}
+				],
+				"Type": "LoopIsDefault",
+				"Title": "LoopIsDefault",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Loop name",
+						"Name": "LoopName",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": null,
+						"CustomName": null
+					}
+				],
+				"Type": "LoopIsNotDefault",
+				"Title": "LoopIsNotDefault",
+				"Template": null,
+				"DefaultValues": {}
+			},
+			{
+				"Disabled": false,
+				"Parameters": [
+					{
+						"Title": "Loop name",
+						"Name": "LoopName",
+						"Type": "Text",
+						"IsRequired": true,
+						"DropdownValues": [],
+						"DefaultValue": null,
+						"Comment": null,
+						"CustomName": null
+					}
+				],
+				"Type": "LoopIsNotCompletedAndBroken",
+				"Title": "LoopIsNotCompletedAndBroken",
+				"Template": null,
+				"DefaultValues": {}
+			}
+		],
+		"MaxNumberOfActivities": -1,
+		"MaxNumberOfTransitions": -1,
+		"MaxNumberOfCommands": -1,
+		"MaxNumberOfSchemes": -1,
+		"MaxNumberOfThreads": -1,
+		"CommunityEdition": false,
+		"Branding": "NoBranding",
+		"InlinedSchemeCodes": [
+			"SimpleWF"
+		],
+		"InlinedSchemeParameters": {
+			"SimpleWF": [
+				{
+					"Type": "String",
+					"Purpose": "Temporary",
+					"InitialValue": null,
+					"Name": "Comment",
+					"DesignerSettings": {
+						"X": null,
+						"Y": null,
+						"Bending": null,
+						"Scale": null,
+						"Color": null,
+						"AutoTextContrast": true,
+						"Group": null,
+						"Hidden": false,
+						"OverwriteActivityTo": null,
+						"InlineElementSettings": null
+					}
+				},
+				{
+					"Type": "Boolean",
+					"Purpose": "Persistence",
+					"InitialValue": null,
+					"Name": "Like",
+					"DesignerSettings": {
+						"X": null,
+						"Y": null,
+						"Bending": null,
+						"Scale": null,
+						"Color": null,
+						"AutoTextContrast": true,
+						"Group": null,
+						"Hidden": false,
+						"OverwriteActivityTo": null,
+						"InlineElementSettings": null
+					}
+				}
+			]
+		},
+		"Plugins": [
+			"BasicPlugin",
+			"LoopPlugin",
+			"FilePlugin",
+			"ApprovalPlugin",
+			"AuditPlugin"
+		]
+	},
+	"CanBeInlined": false,
+	"LogEnabled": false,
+	"InlinedSchemes": [],
+	"StartingTransition": null,
+	"Tags": [],
+	"ParametersForSerialize": [],
+	"PersistenceParameters": [],
+	"ActorsForSerialize": [],
+	"DefiningParametersString": null,
+	"RootSchemeCode": null,
+	"RootSchemeId": null,
+	"IsObsolete": false,
+	"Id": "00000000-0000-0000-0000-000000000000",
+	"IsSubprocessScheme": false,
+	"AllowedActivities": null,
+	"CalendarName": null,
+	"Name": "SimpleSchema1",
+	"DesignerSettings": {
+		"X": null,
+		"Y": null,
+		"Bending": null,
+		"Scale": null,
+		"Color": null,
+		"AutoTextContrast": true,
+		"Group": null,
+		"Hidden": false,
+		"OverwriteActivityTo": null,
+		"InlineElementSettings": null
+	}
+}

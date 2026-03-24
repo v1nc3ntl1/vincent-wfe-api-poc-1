@@ -4,17 +4,17 @@
   </PropertyGroup>
   <!-- Workflow API packages -->
   <ItemGroup>
-    <PackageVersion Include="AutoMapper" Version="16.0.0" />
+    <PackageVersion Include="AutoMapper" Version="16.1.1" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.6" />
-    <PackageVersion Include="OptimaJet.Workflow.Api.Mongo" Version="20.0.4" />
-    <PackageVersion Include="OptimaJet.Workflow.Api.Mssql" Version="20.0.4" />
-    <PackageVersion Include="OptimaJet.Workflow.Api.Mysql" Version="20.0.4" />
-    <PackageVersion Include="OptimaJet.Workflow.Api.Oracle" Version="20.0.4" />
-    <PackageVersion Include="OptimaJet.Workflow.Api.Postgres" Version="20.0.4" />
-    <PackageVersion Include="OptimaJet.Workflow.Api.Sqlite" Version="20.0.4" />
-    <PackageVersion Include="OptimaJet.Workflow.Api" Version="20.0.4" />
-    <PackageVersion Include="System.Runtime" Version="4.3.1" />
-    <PackageVersion Include="WorkflowEngine.NETCore-FilesPlugin" Version="20.0.4" />
+  <PackageVersion Include="OptimaJet.Workflow.Api.Mongo" Version="20.0.7" />
+  <PackageVersion Include="OptimaJet.Workflow.Api.Mssql" Version="20.0.7" />
+  <PackageVersion Include="OptimaJet.Workflow.Api.Mysql" Version="20.0.7" />
+  <PackageVersion Include="OptimaJet.Workflow.Api.Oracle" Version="20.0.7" />
+  <PackageVersion Include="OptimaJet.Workflow.Api.Postgres" Version="20.0.7" />
+  <PackageVersion Include="OptimaJet.Workflow.Api.Sqlite" Version="20.0.7" />
+  <PackageVersion Include="OptimaJet.Workflow.Api" Version="20.0.7" />
+  <PackageVersion Include="WorkflowEngine.NETCore-Core" Version="20.0.7" />
+  <PackageVersion Include="WorkflowEngine.NETCore-FilesPlugin" Version="20.0.7" />
   </ItemGroup>
   <!-- Microsoft packages -->
   <ItemGroup>
@@ -23,7 +23,7 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.6" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.6" />
     <PackageVersion Include="System.ComponentModel.Annotations" Version="5.0.0" />
-    <PackageVersion Include="System.Text.Json" Version="8.0.5" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="10.0.5" />
   </ItemGroup>
   <!-- Third-party packages -->
   <ItemGroup>

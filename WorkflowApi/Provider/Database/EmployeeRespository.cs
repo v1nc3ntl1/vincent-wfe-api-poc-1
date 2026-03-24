@@ -53,7 +53,6 @@ namespace WorkflowApi.Provider.Database
         {
 
             return _sampleContext.Employees
-                                 .Include(x => x.StructDivision)
                                  .Include(x => x.EmployeeRoles)
                                  .ThenInclude(x => x.Role)
                                  .ToList().Select(e => Mappings.Mapper.Map<Employee>(e))
@@ -61,6 +60,8 @@ namespace WorkflowApi.Provider.Database
         }
         public IEnumerable<string> GetInRole(string roleName)
         {
+            var a = _sampleContext.EmployeeRoles;
+            Console.WriteLine("Employee count: {0}", a.Count());
             return _sampleContext.EmployeeRoles
                 .Where(r => r.Role != null && r.Role.Name == roleName)
                 .ToList()

@@ -41,12 +41,12 @@ public sealed class DataContext : DbContext
         modelBuilder.Entity<Employee>()
             .HasMany(e => e.Documents)
             .WithOne(e => e.Author)
-            .HasForeignKey(e => e.AuthorId);
+            .HasForeignKey(e => e.ContributorId);
 
         modelBuilder.Entity<Employee>()
             .HasMany(e => e.Documents1)
-            .WithOne(e => e.Manager)
-            .HasForeignKey(e => e.ManagerId);
+            .WithOne(e => e.Approval)
+            .HasForeignKey(e => e.ApprovalId);
 
         modelBuilder.Entity<Employee>()
             .HasMany(e => e.EmployeeRoles)
@@ -57,12 +57,6 @@ public sealed class DataContext : DbContext
                     .HasMany(e => e.EmployeeRoles)
                     .WithOne(r => r.Role)
                     .HasForeignKey(r => r.RoleId);
-
-        modelBuilder.Entity<Mssql.StructDivision>()
-            .HasMany(e => e.StructDivision1)
-            .WithOne(e => e.StructDivision2)
-            .HasForeignKey(e => e.ParentId)
-        ;
 
         modelBuilder.Entity<Mssql.EmployeeRole>()
             .HasKey(x => new { x.RoleId, x.EmployeeId });

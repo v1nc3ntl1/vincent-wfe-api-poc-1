@@ -12,7 +12,7 @@ namespace WorkflowApi.Provider.Database
         List<Document> GetByIds(List<Guid> ids);
         void Delete(Guid[] ids);
         void ChangeState(Guid id, string nextState, string nextStateName);
-        bool IsAuthorsBoss(Guid documentId, Guid identityId);
+        bool IsApprovalRole(Guid documentId, Guid identityId);
         IEnumerable<string> GetAuthorsBoss(Guid documentId);
     }
 }

@@ -31,6 +31,7 @@ using WorkflowApi.Plugins;
 using WorkflowApi.Provider.Database;
 using WorkflowApi.Provider.RuleProvider;
 using WorkflowApi.Swagger;
+using WorkflowApi.Tenants;
 
 namespace WorkflowApi;
 
@@ -99,7 +100,6 @@ public class AppBuilder
         });
 
         // Workflow Engine API Data Provider configuration.
-        // If not specified explicitly, the first found implementation will be used.
         Builder.Services.AddWorkflowApiMssql();
 
         if (!Configuration.MultipleTenantMode)
@@ -113,6 +113,7 @@ public class AppBuilder
         else
         {
             Console.WriteLine("Workflow Engine API is running in multi-tenant mode.");
+
             // Workflow Engine API multi-tenant setup.
             Builder.Services.AddWorkflowApiCore(options =>
             {
@@ -121,26 +122,8 @@ public class AppBuilder
             });
 
             Builder.Services.AddWorkflowApiSecurity(ConfigureSecurity);
-
-            foreach (var option in Configuration.TenantsConfiguration)
-            {
-                option.WorkflowRuntimeCreationOptions.ConfigureWorkflowRuntime = ConfigureWorkflowRuntime;
-            }
-
-            Builder.Services.AddWorkflowTenants(
-               new WorkflowTenantCreationOptions
-               {
-                   TenantIds = ["Tenant1"],
-                   PersistenceProviderId = PersistenceProviderId.Mssql,
-                   ConnectionString = "Data Source=.\\SQL2022;Initial Catalog=workflowenginedb1;Integrated Security=False;User ID=sa;Password=12345;Encrypt=False;TrustServerCertificate=True",
-               },
-               new WorkflowTenantCreationOptions    
-               {
-                   TenantIds = ["Tenant2"],
-                   PersistenceProviderId = PersistenceProviderId.Mssql,
-                   ConnectionString = "Data Source=.\\SQL2022;Initial Catalog=workflowenginedb2;Integrated Security=False;User ID=sa;Password=12345;Encrypt=False;TrustServerCertificate=True"
-               }
-           );
+            Builder.Services.AddWorkflowTenantProvider(new ListWorkflowTenantProvider([]));
+            Builder.Services.AddSingleton<IDynamicWorkflowTenantManager, DynamicWorkflowTenantManager>();
         }
 
         _servicesConfigured = true;
@@ -158,6 +141,12 @@ public class AppBuilder
 
         // Store the IServiceProvider globally
         ServiceProvider = app.Services;
+
+        if (Configuration.MultipleTenantMode)
+        {
+            var tenantManager = app.Services.GetRequiredService<IDynamicWorkflowTenantManager>();
+            tenantManager.AddOrUpdate(Configuration.TenantsConfiguration);
+        }
 
         //GenerateSwaggerDocumentation.GenerateDocumentation(app);
 
@@ -237,6 +226,8 @@ public class AppBuilder
             Description = "A Workflow Engine Web API",
         });
 
+        options.CustomSchemaIds(type => type.FullName?.Replace("+", ".") ?? type.Name);
+
         // It's necessary to add the security definition to the Swagger document
         // for proper Workflow Engine API specification generation.
         options.AddSecurityDefinition(JwtBearerDefaults.AuthenticationScheme, new OpenApiSecurityScheme
@@ -270,7 +261,7 @@ public class AppBuilder
         options.WorkflowRuntimeCreationOptions.ConfigureWorkflowRuntime = ConfigureWorkflowRuntime;
     }
 
-    private static void ConfigureWorkflowRuntime(WorkflowRuntime runtime)
+    internal static void ConfigureWorkflowRuntime(WorkflowRuntime runtime)
     {
         var loopPlugin = new LoopPlugin();
         var approvalPlugin = new ApprovalPlugin();

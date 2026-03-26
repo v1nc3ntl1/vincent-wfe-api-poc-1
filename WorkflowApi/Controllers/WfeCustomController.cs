@@ -1,3 +1,4 @@
+using Amazon.Runtime.Internal;
 using Azure.Core;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -6,9 +7,11 @@ using OptimaJet.Workflow.Core.Model;
 using OptimaJet.Workflow.Core.Model.Builder;
 using OptimaJet.Workflow.Core.Runtime;
 using System.Collections.Specialized;
+using System.Globalization;
 using System.Reflection;
 using System.Text;
 using WorkflowApi.Swagger;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace WorkflowApi.Controllers;
 
@@ -25,6 +28,8 @@ public class WfeCustomController : ControllerBase
     {
         _workflowRuntime = services.GetRequiredService<IWorkflowTenantRegistry>().GetHttpContextWorkflowRuntime();
     }
+
+    #region Schema Management
 
     /// <summary>
     /// Uploads a workflow scheme XML file through the Workflow Engine designer API.
@@ -98,8 +103,137 @@ public class WfeCustomController : ControllerBase
         }
 
         json = $"{{ \"scheme\": {json} }}";
-        Console.WriteLine("json: " +  json);
+        Console.WriteLine("json: " + json);
         return Ok(json);
+    }
+
+    [HttpPost("designer/createschema2/{schemeCode}")]
+    [SwaggerOperationId("custom.designer.createschema2")]
+    public async Task<IActionResult> CreateSchema2([FromRoute] string schemeCode)
+    {
+        if (string.IsNullOrWhiteSpace(schemeCode))
+        {
+            return BadRequest("The schemeCode route segment is required.");
+        }
+
+        Console.WriteLine("Creating schema with code: {0}", schemeCode);
+        IProcessDefinitionBuilder builder = ProcessDefinitionBuilder.Create(schemeCode);
+
+        builder.CreateActivity("StartActivity")
+            .Initial()
+            .State("StartState")
+            .EnableSetState()
+            .SetX(300)
+            .SetY(100)
+            .Ref(out ActivityDefinition startActivity);
+
+        builder.CreateActivity("InReview")
+          .Initial()
+          .State("StartState")
+          .EnableSetState()
+          .SetX(600)
+          .SetY(100)
+          .Ref(out ActivityDefinition inReviewActivity);
+
+        builder.CreateCommand("submit")
+        .Ref(out CommandDefinition submitCommand);
+
+        builder.CreateTransition("InitialTransition", startActivity, inReviewActivity)
+        .Direct()
+        .TriggeredByCommand(submitCommand)
+        .Ref(out TransitionDefinition submitTransition);
+
+        builder.CreateActivity("FinalActivity")
+            .Final()
+            .State("FinalState")
+            .EnableSetState()
+            .SetX(600)
+            .SetY(100)
+            .Ref(out ActivityDefinition finalActivity);
+
+        builder.CreateCommand("approve")
+        .Ref(out CommandDefinition approveCommand);
+
+        builder.CreateTransition("ApproveTransition", inReviewActivity, finalActivity)
+        .Direct()
+        .TriggeredByCommand(approveCommand)
+        .Ref(out TransitionDefinition approveTransition);
+
+        builder.CreateCommand("reject")
+        .Ref(out CommandDefinition rejectCommand);
+
+        builder.CreateTransition("RejectTransition", inReviewActivity, startActivity)
+        .Direct()
+        .TriggeredByCommand(rejectCommand)
+        .Ref(out TransitionDefinition rejectTransition);
+
+        string xml = builder.ProcessDefinition.Serialize();
+        Console.WriteLine("xml = {0}", xml);
+
+        var json = System.Text.Json.JsonSerializer.Serialize(builder.ProcessDefinition);
+        if (json == null)
+        {
+            return BadRequest();
+        }
+
+        json = $"{{ \"scheme\": {json} }}";
+        Console.WriteLine("json: " + json);
+        return Ok(json);
+    }
+
+    #endregion
+
+    [HttpPost("command/startprocess/{schemeCode}")]
+    [SwaggerOperationId("custom.startprocess")]
+    public async Task<IActionResult> StartProcessInstance([FromRoute] string schemeCode, [FromBody] StartProcessInstanceRequest? request)
+    {
+        if (string.IsNullOrWhiteSpace(schemeCode))
+        {
+            return BadRequest("The schemeCode route segment is required.");
+        }
+
+        var processId = Guid.NewGuid();
+        var parameters = new CreateInstanceParams(schemeCode, processId);
+
+        await _workflowRuntime.CreateInstanceAsync(parameters);
+
+        return Ok(new StartProcessInstanceResponse(processId, schemeCode, request?.IdentityId));
+    }
+
+    [HttpPost("command/getavailablecommand/")]
+    [SwaggerOperationId("custom.getavailablecommand")]
+    public async Task<IActionResult> GetAvailableCommands([FromBody] GetAvailableCommandsRequest2 request)
+    {
+        var availableCommands = (await _workflowRuntime.GetAvailableCommandsAsync(request.ProcessId, request.IdentityIds, request.CommandNameFilter))
+            .Select(WorkflowCommandDto.FromRuntime)
+            .ToList();
+
+        if (availableCommands.Count == 0)
+        {
+            return NotFound("No command available");
+        }
+
+        return Ok(new GetAvailableCommandsResponse(availableCommands));
+    }
+
+    [HttpPost("command/executecommand/")]
+    [SwaggerOperationId("custom.executecommand")]
+    public async Task<IActionResult> ExecuteCommands([FromBody] ExecuteCommandRequest2 request)
+    {
+        var command = new WorkflowCommand
+        {
+            ProcessId = request.ProcessId,
+            CommandName = request.WorkflowCommand.Name,
+            LocalizedName = request.WorkflowCommand.LocalizedName,
+            ValidForActivityName = request.WorkflowCommand.ValidForActivityName,
+            ValidForStateName = request.WorkflowCommand.ValidForStateName,
+            IsForSubprocess = request.WorkflowCommand.IsForSubprocess,
+            Classifier = request.WorkflowCommand.Classifier ?? default
+        };
+
+        var result = await _workflowRuntime.ExecuteCommandAsync(command, request.IdentityIds?.FirstOrDefault() ?? "", request.IdentityIds?.FirstOrDefault() ?? "");
+
+        return Ok(result.Message);
     }
 
     private static NameValueCollection CreateDesignerForm(string operation, string schemeCode)
@@ -156,5 +290,48 @@ public class WfeCustomController : ControllerBase
         [FromForm(Name = "file")]
         public IFormFile? File { get; init; }
     }
+
+    public record StartProcessInstanceRequest(
+      string? IdentityId = null,
+      string? Culture = null);
+
+    public record StartProcessInstanceResponse(
+      Guid ProcessId,
+      string SchemeCode,
+      string? IdentityId);
+
+    public record GetAvailableCommandsRequest2(
+      Guid ProcessId,
+      List<string> IdentityIds,
+      string? CommandNameFilter = null,
+      string? Culture = null,
+      bool ConditionCheck = false);
+
+    public record GetAvailableCommandsResponse(List<WorkflowCommandDto> AvailableCommands);
+
+    public record WorkflowCommandDto(
+      Guid ProcessId,
+      string Name,
+      string? LocalizedName = null,
+      string? ValidForActivityName = null,
+      string? ValidForStateName = null,
+      bool IsForSubprocess = false,
+      TransitionClassifier? Classifier = null,
+      List<string>? Identities = null)
+    {
+        public static WorkflowCommandDto FromRuntime(WorkflowCommand command) =>
+            new(
+                command.ProcessId,
+                command.CommandName,
+                command.LocalizedName,
+                command.ValidForActivityName,
+                command.ValidForStateName,
+                command.IsForSubprocess,
+                command.Classifier,
+                command.Identities?.ToList());
+    }
+
+    public record ExecuteCommandRequest2(Guid ProcessId,
+      List<string> IdentityIds, WorkflowCommandDto WorkflowCommand);
 
 }
